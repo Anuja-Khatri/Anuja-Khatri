@@ -1,6 +1,6 @@
 ## Hi, I'm Anu 👋
 
-I'm building **The Consilience**, a verification layer for AI-for-science. I build it with Claude, and everything on this page is open for you to run and check yourself.
+I'm building **The Consilience**, a verification layer for AI-for-science. I build it with Claude. The results and receipts on this page are public and re-runnable; the method and code behind the engine are available to researchers, reviewers and collaborators on request (anuja@theconsilience.io).
 
 Based in Bengaluru. Before this I worked in blockchain at Polygon and then the Arbitrum Foundation, where I was Head of Growth and Strategic Operations. I studied physics.
 
@@ -25,11 +25,13 @@ Every result comes with:
 
 Every study is preregistered where possible, and null results are published.
 
+> **Method and code.** The method and code behind this work are available to researchers, reviewers and collaborators on request. Email anuja@theconsilience.io with your name, affiliation and what you want to check.
+
 ---
 
 ### Two halves
 
-**1. Verification (most of the public work).** Checking claims, data, plans, and the graders and judges that score AI. Everything below is public and runnable.
+**1. Verification (most of the public work).** Checking claims, data, plans, and the graders and judges that score AI. The results and receipts below are public and re-runnable.
 
 **2. Discovery (ongoing research).** The question I started with: can a machine tell when two fields share real structure, beyond shared words? This is research, and I report it with chance rates.
 - **MIU demo:** a cross-field discovery demo on physics sources. It blindly re-found a known result: the avalanche exponent of 3/2 from cortical criticality. [Demo video](https://youtu.be/-1VeEku6Cgc).
@@ -66,7 +68,7 @@ If AI does more of the work, the thing that grades the work matters most. These 
 | Repo | What it is |
 |---|---|
 | [consilience-verification](https://github.com/Anuja-Khatri/consilience-verification) | The paper's code and locked numbers. The judge was re-expressed as a logic program and an SMT theory, and both agree with it on every verdict. Blind test against the COGITATE adversarial collaboration's preregistered predictions: 2 of 3 held-out disagreements recovered after a disclosed re-review (originally 1 of 3), p = 0.075 against a 1,000-key permutation null, so suggestive only. On a second key it scored below chance (0 exact, 6 partial of 14, p = 0.981, with no rows unmappable), reported in the abstract. Preregistration: [OSF](https://doi.org/10.17605/OSF.IO/5N24M). Paper: [Zenodo](https://doi.org/10.5281/zenodo.23672883) |
-| [theconsilience-engine](https://github.com/Anuja-Khatri/theconsilience-engine) | Architecture docs for the engine: typed claims, structural matching, the four-rung grading ladder, the equivocation test, and a determinism check that runs on every commit |
+| [theconsilience-engine](https://github.com/Anuja-Khatri/theconsilience-engine) | An architecture overview of the engine: a neurosymbolic design in which language models extract typed claims and deterministic code judges them, with a determinism check on every commit. Method and code on request |
 
 **The weak link, stated plainly:** reading messy text into typed fields. Test-retest stability is 0.25 on the identical passage. A prompt injection can steer extraction 0.30 of the time overall, and 0.91 in the worst class. The judge has no text channel, so steered extraction cannot change how a verdict is decided. Raising extraction reliability is open research.
 
