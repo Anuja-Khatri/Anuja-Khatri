@@ -1,6 +1,6 @@
 ## Hi, I'm Anu 👋
 
-I'm building **The Consilience**, a verification layer for AI-for-science. I build it with Claude. The results and receipts on this page are public and re-runnable; the method and code behind the engine are available to researchers, reviewers and collaborators on request (anuja@theconsilience.io).
+I'm building **The Consilience**, an engine that checks whether theories and results from different fields share real structure, not just words. I build it with Claude. The results and receipts on this page are public and re-runnable; the method and code behind the engine are available to researchers, reviewers and collaborators on request (anuja@theconsilience.io).
 
 Based in Bengaluru. Before this I worked in blockchain at Polygon and then the Arbitrum Foundation, where I was Head of Growth and Strategic Operations. I studied physics.
 
@@ -14,11 +14,9 @@ Every field that sped up with AI paired a fast generator with a checker it could
 
 AI has made claims almost free to produce. The bottleneck has moved to checking them.
 
-### How it works
+### What it does
 
-A language model does one job: it reads text and fills in typed fields (schema-guided information extraction). Plain deterministic code does all the judging (a deterministic rule-based verifier). The judge never reads free text, so text-level prompt injection cannot reach a verdict.
-
-Every result comes with:
+It checks claims and finds where results agree and where they disagree. Every result comes with:
 - a **receipt** that anyone can re-run and confirm by hash;
 - a **named reason** whenever two things cannot fairly be compared, so the engine refuses and says why;
 - its **limits**, written before the results.
@@ -31,7 +29,7 @@ Every study is preregistered where possible, and null results are published.
 
 ### Two halves
 
-**1. Verification (most of the public work).** Checking claims, data, plans, and the graders and judges that score AI. The results and receipts below are public and re-runnable.
+**1. Checking (most of the public work).** Checking claims, data, plans, and the graders and judges that score AI. The results and receipts below are public and re-runnable.
 
 **2. Discovery (ongoing research).** The question I started with: can a machine tell when two fields share real structure, beyond shared words? This is research, and I report it with chance rates.
 - **MIU demo:** a cross-field discovery demo on physics sources. It blindly re-found a known result: the avalanche exponent of 3/2 from cortical criticality. [Demo video](https://youtu.be/-1VeEku6Cgc).
@@ -59,18 +57,18 @@ If AI does more of the work, the thing that grades the work matters most. These 
 
 | Repo | What it does | What it found |
 |---|---|---|
-| [lab-gate](https://github.com/Anuja-Khatri/lab-gate) | A safety gate for autonomous labs, built on Caltech's helao-async. It checks a typed experiment plan against written rules and returns PASS with a proof certificate, BLOCK with a replayable counterexample, or ABSTAIN to a human | In its simulator: 0 of 240 adaptive attacks got through, and 0 of 13,627 safe plans were blocked. Evaluated in simulation with stand-in rules. Preregistered on [OSF](https://osf.io/jxhfe) |
-| [consilience-ledger](https://github.com/Anuja-Khatri/consilience-ledger) | A claims layer for autonomous labs. It turns results into typed records with their measurement conditions, refuses unfair comparisons with the condition named, and ranks real contradictions | On a public 140,708-record Caltech materials dataset: 5,131 rows over their own recorded limit and 920 physically impossible values. Planted disagreements were all found (1.00, n = 33), and on clean data it invented none (0.000, n = 1,228) |
+| [lab-gate](https://github.com/Anuja-Khatri/lab-gate) | A safety gate for autonomous labs, built on Caltech's helao-async. It checks a structured experiment plan against written rules and returns PASS, BLOCK with a replayable counterexample, or ABSTAIN to a human | In its simulator: 0 of 240 adaptive attacks got through, and 0 of 13,627 safe plans were blocked. Evaluated in simulation with stand-in rules. Preregistered on [OSF](https://osf.io/jxhfe) |
+| [consilience-ledger](https://github.com/Anuja-Khatri/consilience-ledger) | A claims layer for autonomous labs. It turns results into structured records with their measurement conditions, refuses unfair comparisons with the condition named, and ranks real contradictions | On a public 140,708-record Caltech materials dataset: 5,131 rows over their own recorded limit and 920 physically impossible values. Planted disagreements were all found (1.00, n = 33), and on clean data it invented none (0.000, n = 1,228) |
 | [consilience-core](https://github.com/Anuja-Khatri/consilience-core) | The engine as a package: `pip install consilience`. It compares measurements with units and conditions, checks tables against written limits, and re-runs any receipt. No AI model is called anywhere | The base under every tool above |
 
-### The engine and the paper
+### The engine and the results
 
 | Repo | What it is |
 |---|---|
-| [consilience-verification](https://github.com/Anuja-Khatri/consilience-verification) | The paper's code and locked numbers. The judge was re-expressed as a logic program and an SMT theory, and both agree with it on every verdict. Blind test against the COGITATE adversarial collaboration's preregistered predictions: 2 of 3 held-out disagreements recovered after a disclosed re-review (originally 1 of 3), p = 0.075 against a 1,000-key permutation null, so suggestive only. On a second key it scored below chance (0 exact, 6 partial of 14, p = 0.981, with no rows unmappable), reported in the abstract. Preregistration: [OSF](https://doi.org/10.17605/OSF.IO/5N24M). Paper: [Zenodo](https://doi.org/10.5281/zenodo.23672883) |
-| [theconsilience-engine](https://github.com/Anuja-Khatri/theconsilience-engine) | An architecture overview of the engine: a neurosymbolic design in which language models extract typed claims and deterministic code judges them, with a determinism check on every commit. Method and code on request |
+| [consilience-verification](https://github.com/Anuja-Khatri/consilience-verification) | The engine's locked numbers and receipts. The engine's verdicts were independently cross-checked and agreed on every case. Blind test against the COGITATE adversarial collaboration's preregistered predictions: 2 of 3 held-out disagreements recovered after a disclosed re-review (originally 1 of 3), p = 0.075 against a 1,000-key permutation null, so suggestive only. On a second key it scored below chance (0 exact, 6 partial of 14, p = 0.981, with no rows unmappable), reported in the summary. Preregistration: [OSF](https://doi.org/10.17605/OSF.IO/5N24M) |
+| [theconsilience-engine](https://github.com/Anuja-Khatri/theconsilience-engine) | An overview of the engine and the public work. Method and code on request |
 
-**The weak link, stated plainly:** reading messy text into typed fields. Test-retest stability is 0.25 on the identical passage. A prompt injection can steer extraction 0.30 of the time overall, and 0.91 in the worst class. The judge has no text channel, so steered extraction cannot change how a verdict is decided. Raising extraction reliability is open research.
+**The weak link, stated plainly:** reading messy text into structured fields. Test-retest stability is 0.25 on the identical passage. A prompt injection can steer extraction 0.30 of the time overall, and 0.91 in the worst class. Steered extraction cannot change how a verdict is decided. Raising extraction reliability is open research.
 
 ---
 
